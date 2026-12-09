@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "name": "Metadata Cleaner",
+  "version": "1.1.0",
+  "description": "Remove location, camera and personal metadata from photos and videos, on your own device.",
+  "action": { "default_title": "Open Metadata Cleaner" },
+  "background": { "service_worker": "background.js" }
+}

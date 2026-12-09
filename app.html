@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metadata Cleaner</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Metadata Cleaner</h1>
+        <p class="sub">Lossless batch metadata &amp; C2PA removal · 100% offline on your device</p>
+      </div>
+    </div>
+    <div class="pill-group" aria-label="Supported formats">
+      <span class="fmt-pill">JPG</span>
+      <span class="fmt-pill">PNG</span>
+      <span class="fmt-pill">WebP</span>
+      <span class="fmt-pill">MP4</span>
+      <span class="fmt-pill">MOV</span>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <label id="drop" class="dropzone" tabindex="0">
+      <input id="input" type="file" multiple accept=".jpg,.jpeg,.png,.webp,.mp4,.mov">
+      <div class="drop-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="17 8 12 3 7 8"/>
+          <line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
+      </div>
+      <div class="drop-copy">
+        <strong>Drop files here, paste, or <span class="link">browse</span></strong>
+        <span class="drop-hint">Batch up to 50 files at once · Up to 500 MB per file · Zero quality loss</span>
+      </div>
+    </label>
+
+    <p id="notice" class="notice" role="status" hidden></p>
+
+    <section id="panel" class="panel" hidden>
+      <div class="panel-head">
+        <div class="stats">
+          <strong id="count-label">0 files loaded</strong>
+          <span id="meta-summary" class="muted"></span>
+        </div>
+        <div class="head-actions">
+          <button id="add-more" type="button" class="btn btn-ghost btn-sm">+ Add files</button>
+          <button id="reset" type="button" class="btn btn-ghost btn-sm">Clear all</button>
+        </div>
+      </div>
+
+      <div id="progress-wrap" class="progress-wrap" hidden>
+        <div class="progress-meta">
+          <span id="progress-text">Checking files…</span>
+          <span id="progress-pct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="list-header">
+        <label class="check-all">
+          <input id="all" type="checkbox">
+          <span>Select all</span>
+        </label>
+        <span class="list-hint" id="list-hint">Review loaded files, then run cleaning</span>
+      </div>
+
+      <ul id="list" class="file-list"></ul>
+
+      <div class="action-footer">
+        <div class="footer-info">
+          <span id="footer-status" class="muted">Ready to clean</span>
+        </div>
+        <div class="footer-buttons">
+          <button id="clean-btn" type="button" class="btn btn-primary" disabled>
+            <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="5 3 19 12 5 21 5 3"/>
+            </svg>
+            <span id="clean-btn-label">Clean Metadata</span>
+          </button>
+          <button id="download-btn" type="button" class="btn btn-success" disabled hidden>
+            <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span id="download-btn-label">Download All</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="clean.js"></script>
+<script src="inspect.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
